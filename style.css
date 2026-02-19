@@ -1,0 +1,483 @@
+/* =====================================================
+   RESET
+===================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #FFFFFF;
+    color: #0B1F33;
+    padding-top: 80px;
+    line-height: 1.6;
+}
+
+/* =====================================================
+   GLOBAL LAYOUT
+===================================================== */
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.container2 {
+    width: 100%;
+    max-width: 2000px;
+    margin: auto;
+}
+
+.section {
+    padding: 100px 20px;
+    text-align: center;
+}
+
+h1, h2, h3 {
+    font-weight: 600;
+}
+
+p {
+    color: #4B5563;
+}
+
+/* =====================================================
+   HEADER / NAVIGATION
+===================================================== */
+
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 140px;
+}
+
+.logo {
+    font-weight: 700;
+    font-size: 22px;
+    color: #2ED573;
+}
+
+nav a {
+    margin-left: 30px;
+    text-decoration: none;
+    color: #0B1F33;
+    font-weight: 500;
+    position: relative;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #2ED573;
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+    width: 0%;
+    height: 2px;
+    background: #2ED573;
+    left: 0;
+    bottom: -5px;
+    transition: 0.3s;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+.nav-cta {
+    padding: 8px 18px;
+    border: 1px solid #2ED573;
+    border-radius: 6px;
+}
+
+/* Hamburger */
+
+.nav-toggle {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    gap: 5px;
+}
+
+.nav-toggle span {
+    height: 3px;
+    width: 25px;
+    background: #2ED573;
+    border-radius: 2px;
+}
+
+/* =====================================================
+   BUTTONS
+===================================================== */
+
+.btn-primary {
+    background: #2ED573;
+    color: #FFFFFF;
+    padding: 14px 28px;
+    border-radius: 6px;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-block;
+    box-shadow: 0 6px 20px rgba(2, 103, 5, 0.197);
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+}
+
+
+.btn-secondary {
+    border: 1px solid #2ED573;
+    padding: 14px 28px;
+    border-radius: 6px;
+    text-decoration: none;
+    color: #ffffff;
+    display: inline-block;
+}
+
+/* =====================================================
+   HERO (HOME)
+===================================================== */
+
+.hero {
+    background: linear-gradient(135deg, #0B1F33 0%, #132F4C 100%);
+    padding: 160px 20px;
+    text-align: center;
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(11,31,51,0.75);
+}
+
+/* glow verde sutil */
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 1500px;
+    height: 1500px;
+    background: radial-gradient(circle, rgba(46,213,115,0.15) 40%, transparent 70%);
+    top: -200px;
+    right: -200px;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    color: #FFFFFF;
+    padding: 0 15px;
+}
+
+.hero h1 {
+    font-size: 60px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 30px;
+    color: #E6EDF3;
+}
+
+/* Smaller hero for subpages */
+.hero-small {
+    height: 300px;
+}
+
+/* ========================================
+   ABOUT + MISSION COM IMAGEM ÚNICA
+======================================== */
+.about-mission-section .overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(5, 15, 30, 0.85);
+}
+
+.about-mission-wrapper {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 140px;
+}
+
+
+.about-mission-section {
+    position: relative;
+    padding: 140px 0;
+    color: #ffffff;
+    position: relative;
+    padding: 180px 0;
+    background: url("https://images.unsplash.com/photo-1504384308090-c894fdcc538d?q=80&w=1920&auto=format&fit=crop") center/cover no-repeat;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed; /* 🔥 PARALLAX */
+    color: white;
+}
+
+.about-mission-section .overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(5, 15, 30, 0.85);
+}
+
+/* Wrapper */
+
+.about-mission-wrapper {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 120px;
+}
+
+/* Blocos */
+
+.about-block {
+    max-width: 500px;
+}
+
+.about-block.left {
+    align-self: flex-start;
+}
+
+.about-block.right {
+    align-self: flex-end;
+    text-align: right;
+}
+
+/* Tipografia */
+
+.about-block h2 {
+    font-size: 42px;
+    margin-bottom: 20px;
+    color: #2ED573;
+}
+
+.about-block p {
+    font-size: 18px;
+    line-height: 1.8;
+    color: #d1d5db;
+}
+
+
+
+/* =====================================================
+   SERVICES
+===================================================== */
+
+.services-cards {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.card {
+    background: #FFFFFF;
+    padding: 35px 25px;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.080);
+    text-align: center;
+    transition: 0.3s;
+}
+
+.card:hover {
+    border-radius: 5px;
+    transform: translateY(-8px);
+    box-shadow: 0 5px 35px rgba(2, 44, 80, 0.33);
+}
+
+.card-icon {
+    font-size: 48px;
+    margin-bottom: 20px;
+    color: #2ED573;
+}
+
+/* =====================================================
+   COURSES & BLOG PAGES
+===================================================== */
+
+.courses-page .section,
+.blog-page .section {
+    background: #F9FAFB;
+}
+
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: center;
+    margin-top: 40px;
+}
+
+
+/* ========================================
+   FINAL CTA SECTION
+======================================== */
+
+.cta-section {
+    background: linear-gradient(180deg, #f9fafb 0%, #f3f4f6 100%);
+    padding: 120px 20px;
+    text-align: center;
+}
+
+.cta-container {
+    max-width: 750px;
+    margin: auto;
+}
+
+.cta-section h2 {
+    font-size: 40px;
+    margin-bottom: 20px;
+    color: #0B1F33;
+}
+
+.cta-subtext {
+    font-size: 18px;
+    color: #4B5563;
+    margin-bottom: 40px;
+}
+
+/* botão mais impactante no CTA */
+.cta-section .btn-primary {
+    padding: 16px 36px;
+    font-size: 16px;
+    box-shadow: 0 12px 30px rgba(46,213,115,0.35);
+}
+
+.cta-section {
+    border-top: 1px solid #e5e7eb;
+}
+
+.cta-section .btn-primary:hover {
+    transform: translateY(-4px);
+}
+
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+footer {
+    background: #ffffff;
+    padding: 50px 0;
+    text-align: center;
+    border-top: 1px solid #e5e7eb;
+}
+
+.footer-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.flag {
+    width: 40px;
+}
+
+.usa-pride {
+    font-size: 14px;
+    color: #4B5563;
+}
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width: 768px) {
+
+    nav {
+        display: none;
+    }
+
+    nav.active {
+        display: flex;
+        flex-direction: column;
+        background: #FFFFFF;
+        position: fixed;
+        top: 80px;
+        right: 0;
+        width: 200px;
+        padding: 20px;
+        border-radius: 0 0 0 12px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+
+    nav a {
+        margin: 15px 0;
+    }
+
+    .nav-toggle {
+        display: flex;
+    }
+
+    .hero h1 {
+        font-size: 42px;
+    }
+
+    .about-mission-wrapper {
+        gap: 60px;
+    }
+
+    .about-block,
+    .about-block.right {
+        align-self: center;
+        text-align: center;
+    }
+
+    .about-section,
+    .mission-section {
+        height: auto;
+        padding: 60px 20px;
+    }
+
+    .about-content,
+    .mission-content {
+        justify-content: center;
+    }
+
+    .about-text,
+    .mission-text {
+        margin: 0;
+        max-width: 100%;
+    }
+
+    .services-cards,
+    .cards {
+        flex-direction: column;
+    }
+
+    .about-mission-section {
+        background-attachment: scroll;
+    }
+}
